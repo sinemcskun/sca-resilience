@@ -1,0 +1,70 @@
+{
+  "description": "Main experiment matrix E1-E4 x 3 seeds (Day 3). Experiments run in the listed order (E4 first: H2 depends on it).",
+  "data": "data/ascad-variable.h5",
+  "results": "results",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "delta_hid": 100,
+  "sigma_hid": 2,
+  "delta_aug": 25,
+  "sigma_aug": 3.0,
+  "train_args": {
+    "model": "cnn",
+    "leakage_model": "ID",
+    "n_profiling": 200000,
+    "n_val": 5000,
+    "n_attack": 5000,
+    "budget": 3000,
+    "epochs": 100,
+    "batch_size": 400,
+    "lr": 0.001,
+    "hiding_seed": 12345,
+    "aug_ratio": 0.5
+  },
+  "extra_flags": [
+    "--data-on-gpu"
+  ],
+  "experiments": [
+    {
+      "id": "E4",
+      "desync": "delta_hid",
+      "noise": "sigma_hid",
+      "strategies": [
+        "none",
+        "shift",
+        "noise",
+        "combined"
+      ]
+    },
+    {
+      "id": "E2",
+      "desync": "delta_hid",
+      "noise": 0,
+      "strategies": [
+        "none",
+        "shift"
+      ]
+    },
+    {
+      "id": "E3",
+      "desync": 0,
+      "noise": "sigma_hid",
+      "strategies": [
+        "none",
+        "noise"
+      ]
+    },
+    {
+      "id": "E1",
+      "desync": 0,
+      "noise": 0,
+      "strategies": [
+        "none"
+      ]
+    }
+  ],
+  "selection_note": "Selected on validation (seed 0) by tools/select_aug.py: delta_aug in [25, 50, 100], sigma_aug in [0.5, 1.0, 2.0, 3.0]."
+}

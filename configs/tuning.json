@@ -1,0 +1,59 @@
+{
+  "description": "Augmentation tuning grid (Day 3), seed 0 only. Shift is tuned on the desync-only condition, noise on the noise-only condition; selection on validation with tools/select_aug.py. The upper sigma_aug bound sigma_hid + 1 follows Li and Perin (2024).",
+  "data": "data/ascad-variable.h5",
+  "results": "results",
+  "seeds": [
+    0
+  ],
+  "delta_hid": 100,
+  "sigma_hid": 2,
+  "delta_aug": null,
+  "sigma_aug": null,
+  "train_args": {
+    "model": "cnn",
+    "leakage_model": "ID",
+    "n_profiling": 200000,
+    "n_val": 5000,
+    "n_attack": 5000,
+    "budget": 3000,
+    "epochs": 100,
+    "batch_size": 400,
+    "lr": 0.001,
+    "hiding_seed": 12345,
+    "aug_ratio": 0.5
+  },
+  "extra_flags": [
+    "--data-on-gpu"
+  ],
+  "experiments": [
+    {
+      "id": "T-shift",
+      "desync": "delta_hid",
+      "noise": 0,
+      "strategies": [
+        "none",
+        "shift"
+      ],
+      "delta_aug_values": [
+        25,
+        50,
+        100
+      ]
+    },
+    {
+      "id": "T-noise",
+      "desync": 0,
+      "noise": "sigma_hid",
+      "strategies": [
+        "none",
+        "noise"
+      ],
+      "sigma_aug_values": [
+        0.5,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Install PyTorch separately with the CUDA build matching your driver:
+# https://pytorch.org/get-started/locally/
+numpy
+h5py
+matplotlib
+pytest
