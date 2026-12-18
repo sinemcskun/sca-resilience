@@ -162,7 +162,7 @@ python run_experiments.py --config configs/main_matrix.json
 python tools/aggregate.py
 
 # 6. Submission archive (code + configs + evidence, no dataset)
-python tools/package_submission.py --name CENG585_Sinem_Coskun_265102106
+python tools/package_submission.py --name project
 ```
 
 The runner can be interrupted at any time; running the same command again resumes
