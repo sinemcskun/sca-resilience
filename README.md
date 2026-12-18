@@ -9,8 +9,6 @@ byte) software-emulated **desynchronization**, **Gaussian noise** and their
 augmentation** (shift, noise, combined) changes that effort. It builds on the
 methodology of Li and Perin (2024) and uses the public ASCADr dataset.
 
-*CENG 585 Computer Systems Security, Term Project, Track 2 (Develop / Implement a
-Security Tool).*
 
 ---
 
